@@ -96,9 +96,33 @@ for(const entry of manifest){
  console.log('Verified '+path+' ('+b.length+' bytes)');
 }
 const html=await readFile('index.html','utf8');
-await writeFile(join(output,'index.html'),html);
-// Materialize static deep links; cleanUrls resolves these without runtime rewrites.
-for(const route of ["franchise","menu","locations","gallery","reviews","story"]){await writeFile(join(output,route+'.html'),html.replace('<head>','<head><base href="/">'));}
 
+// Separate real page bodies; the homepage never renders the full menu or form.
+const markers=[["hero","<section class=\"wrap hero\">"],["food","<section id=\"menu\""],["departments","<section class=\"wrap departments\""],["menu","<section class=\"wrap section full-menu\""],["poster","<section class=\"poster\">"],["diner","<section id=\"diner\""],["gallery","<section id=\"gallery\""],["story","<section id=\"story\""],["locations","<section id=\"route\""],["radio","<section id=\"radio\""],["reviews","<section class=\"review-section\""],["order","<section id=\"order\""],["franchise","<section id=\"franchise\""],["last","<section class=\"last\">"]];
+const start=html.indexOf('<main id="home"');
+const mainStart=html.indexOf('>',start)+1;
+const mainEnd=html.indexOf('</main>',mainStart);
+const positions=markers.map(([id,marker])=>[id,html.indexOf(marker,mainStart)]);
+if(positions.some(([,i],n)=>i<mainStart||(n>0&&i<=positions[n-1][1])))throw new Error('Missing or unordered page sections');
+const sections=Object.fromEntries(positions.map(([id,i],n)=>[id,html.slice(i,positions[n+1]?.[1]??mainEnd)]));
+const locationSummary='<section class="route"><div class="wrap section"><div class="section-head"><div><div class="eyebrow">Six diners. One spirit.</div><h2>Find your diner.</h2></div><a class="text-link" href="/locations">All locations →</a></div><div class="location-summary">'+[['Manipal','Udupi',1],['Koramangala','Bengaluru',4],['New BEL Road','Bengaluru',3],['Mysore','Karnataka',2],['Mangalore','Karnataka',6],['Moodbidri','Karnataka',5]].map(([n,c,i])=>'<a href="/locations#outlet-'+i+'"><span>'+n+'<small>'+c+'</small></span><span aria-hidden="true">↗</span></a>').join('')+'</div></div></section>';
+const pages={
+ home:{title:'Grub Monkeys | Eat Like It’s 1969',content:sections.hero+sections.food+sections.departments+sections.poster+sections.diner+locationSummary+sections.radio+sections.story+sections.last},
+ menu:{title:'Menu | Grub Monkeys',content:sections.menu},
+ locations:{title:'Locations & ordering | Grub Monkeys',content:sections.locations+sections.order},
+ gallery:{title:'Gallery | Grub Monkeys',content:sections.gallery},
+ story:{title:'Our story | Grub Monkeys',content:sections.story+sections.diner+sections.reviews},
+ reviews:{title:'Reviews | Grub Monkeys',content:sections.reviews},
+ franchise:{title:'Franchise | Grub Monkeys',content:sections.franchise}
+};
+for(const [name,page] of Object.entries(pages)){
+ let doc=html.slice(0,mainStart)+page.content+html.slice(mainEnd);
+ doc=doc.replace('<body>','<body data-page="'+name+'">').replace(/<title>[^<]*<\/title>/,'<title>'+page.title+'</title>');
+ if(name!=='home'){
+  doc=doc.replace(/<main[^>]*>([\s\S]*?)<h2>([\s\S]*?)<\/h2>/,(_m,before,title)=>'<main id="home" tabindex="-1">'+before+'<h1 class="page-title">'+title+'</h1>');
+  doc=doc.replace(new RegExp('href="/'+name+'"(?=>)','g'),'href="/'+name+'" aria-current="page"');
+ }
+ await writeFile(join(output,name==='home'?'index.html':name+'.html'),doc);
+}
 await writeFile(join(output,'brand-artwork.svg'),await readFile('brand-artwork.svg'));
 console.log('Packaged '+manifest.length+' verified original resources; '+bytes+' bytes.');
