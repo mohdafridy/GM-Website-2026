@@ -97,5 +97,8 @@ for(const entry of manifest){
 }
 const html=await readFile('index.html','utf8');
 await writeFile(join(output,'index.html'),html);
+// Materialize static deep links; cleanUrls resolves these without runtime rewrites.
+for(const route of ["franchise","menu","locations","gallery","reviews","story"]){await writeFile(join(output,route+'.html'),html.replace('<head>','<head><base href="/">'));}
+
 await writeFile(join(output,'brand-artwork.svg'),await readFile('brand-artwork.svg'));
 console.log('Packaged '+manifest.length+' verified original resources; '+bytes+' bytes.');

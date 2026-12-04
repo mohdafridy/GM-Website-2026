@@ -21,31 +21,5 @@
         }
       ]
     }
-  ],
-  "rewrites": [
-    {
-      "source": "/franchise",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/menu",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/locations",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/gallery",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/reviews",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/story",
-      "destination": "/index.html"
-    }
   ]
 }
