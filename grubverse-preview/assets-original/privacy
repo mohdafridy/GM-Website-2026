@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en-IN">
+<head>
+<meta name="robots" content="index, follow">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#3A3A3A">
+<link rel="preload" as="font" type="font/woff2" href="fonts/Jaro-Regular.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/Lexend-400.woff2" crossorigin>
+<link rel="stylesheet" href="styles-base.css">
+<link rel="stylesheet" href="styles-refinement.css">
+<link rel="stylesheet" href="privacy.css">
+<link rel="stylesheet" href="gm-corrections.css">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/favicon-192.png">
+
+<link rel="canonical" href="https://www.grubmonkeys.in/privacy">
+<title>Privacy Policy | Grub Monkeys</title>
+<meta name="description" content="How Grub Monkeys handles information submitted through the website's franchise enquiry form.">
+</head>
+<body data-page="privacy">
+
+<nav id="siteNav" aria-label="Primary navigation">
+  <a href="/" class="nav-logo" aria-label="Grub Monkeys home">
+    <img src="images/img-002.jpg" alt="" width="1032" height="1032">
+    <span class="nav-logo-text">GRUB MONKEYS</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="/menu">Menu</a></li>
+    <li><a href="/#locations">Locations</a></li>
+    <li><a href="/#story">Our Story</a></li>
+    <li><a href="/franchise">Franchise</a></li>
+  </ul>
+<a href="/#order" class="btn btn-diner">Order Now <span class="arrow" aria-hidden="true">→</span></a>
+  <button class="hamburger" id="mobileMenuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <div class="mm-top">
+    <a href="/" class="mm-brand" aria-label="Grub Monkeys home">
+      <img src="images/img-002.jpg" alt="" width="1032" height="1032">
+      <span class="nav-logo-text" style="color:var(--gm-white);">GRUB MONKEYS</span>
+    </a>
+    <button class="mm-close" id="mobileMenuClose" aria-label="Close menu">✕</button>
+  </div>
+  <div class="mm-links">
+    <a href="/menu"><span class="mm-idx">01</span> Menu</a>
+    <a href="/#locations"><span class="mm-idx">02</span> Locations</a>
+    <a href="/#story"><span class="mm-idx">03</span> Story</a>
+    <a href="/franchise"><span class="mm-idx">04</span> Franchise</a>
+  </div>
+  <div class="mm-foot">
+    <a href="/#order" class="mm-order">Order Now</a>
+  </div>
+  <div class="checker-strip on-red" aria-hidden="true"></div>
+</div>
+
+<main class="subpage-main">
+  <header class="privacy-hero">
+    <span class="page-code">SITE / PRIVACY</span>
+    <h1 class="page-title poster-h">PRIVACY<br><em>POLICY.</em></h1>
+    <p class="privacy-intro">A short explanation of the information submitted through the Grub Monkeys website and how it is used.</p>
+  </header>
+
+  <div class="checker-strip big on-red"></div>
+
+  <div class="privacy-body">
+    <section class="privacy-section" aria-labelledby="privacyInfo">
+      <div class="privacy-num"><span>01</span><span>INFORMATION YOU SUBMIT</span></div>
+      <div class="privacy-copy">
+        <h2 id="privacyInfo">Information you submit</h2>
+        <p>The franchise enquiry form asks for information such as your name, phone number, email address, city of interest, investment budget and any message you choose to provide.</p>
+      </div>
+    </section>
+
+    <section class="privacy-section" aria-labelledby="privacyUse">
+      <div class="privacy-num"><span>02</span><span>HOW WE USE IT</span></div>
+      <div class="privacy-copy">
+        <h2 id="privacyUse">How we use it</h2>
+        <p>Information submitted through the franchise form is used to review and respond to your enquiry, discuss franchise opportunities and communicate about relevant next steps.</p>
+      </div>
+    </section>
+
+    <section class="privacy-section" aria-labelledby="privacyDelivery">
+      <div class="privacy-num"><span>03</span><span>FORM DELIVERY</span></div>
+      <div class="privacy-copy">
+        <h2 id="privacyDelivery">Form delivery</h2>
+        <p>The franchise enquiry form is currently transmitted using Web3Forms, a third-party form delivery service. Information you submit may therefore be processed by that service in order to deliver the enquiry to the Grub Monkeys franchise team.</p>
+      </div>
+    </section>
+
+    <section class="privacy-section" aria-labelledby="privacyChoice">
+      <div class="privacy-num"><span>04</span><span>YOUR CHOICE</span></div>
+      <div class="privacy-copy">
+        <h2 id="privacyChoice">Your choice</h2>
+        <p>You do not need to submit the franchise form to browse the website. Only provide information you are comfortable sharing for the purpose of a franchise enquiry.</p>
+      </div>
+    </section>
+
+    <section class="privacy-section" aria-labelledby="privacyContact">
+      <div class="privacy-num"><span>05</span><span>PRIVACY QUESTIONS</span></div>
+      <div class="privacy-copy">
+        <h2 id="privacyContact">Privacy questions</h2>
+        <p>For privacy questions relating to information submitted through the website, contact Streetcibo Hospitality Pvt Ltd at <a href="mailto:streetcibohospitality@gmail.com">streetcibohospitality@gmail.com</a>.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="foot-tagline poster-h">Eat Like <em>It's 1969.</em></div>
+  <div class="foot-grid">
+    <div class="foot-brand-panel">
+      <div class="foot-brand-lockup">
+        <img src="images/img-002.jpg" alt="" width="1032" height="1032">
+        <div>
+          <div class="foot-brand">GRUB MONKEYS</div>
+          <span class="foot-diner-code">BORN IN MANIPAL / DINER 69</span>
+        </div>
+      </div>
+      <p class="foot-tag">A 1960s-inspired American diner serving burgers, wings, fries, shakes and more across Karnataka.</p>
+      <p class="foot-parent">A Streetcibo Hospitality Pvt Ltd Brand</p>
+    </div>
+    <div>
+      <div class="foot-col-title">Quick Links</div>
+      <ul class="foot-links">
+        <li><a href="/#story">Our Story</a></li>
+        <li><a href="/menu">Menu</a></li>
+        <li><a href="/#locations">Locations</a></li>
+        <li><a href="/franchise">Franchise</a></li>
+        <li><a href="/#order">Order Online</a></li>
+        <li><a href="/privacy">Privacy</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="foot-col-title">Follow Us</div>
+      <ul class="foot-links">
+        <li><a href="https://www.instagram.com/grubmonkeysbangalore/" target="_blank" rel="noopener">Instagram — Bangalore</a></li>
+        <li><a href="https://www.instagram.com/grubmonkeysmanipal/" target="_blank" rel="noopener">Instagram — Manipal</a></li>
+        <li><a href="https://www.instagram.com/grubmonkeysmysore/" target="_blank" rel="noopener">Instagram — Mysore</a></li>
+        <li><a href="https://www.instagram.com/grubmonkeysmangalore/" target="_blank" rel="noopener">Instagram — Mangalore</a></li>
+        <li><a href="https://www.instagram.com/grubmonkeysmoodbidri/" target="_blank" rel="noopener">Instagram — Moodbidri</a></li>
+        <li><a href="https://in.linkedin.com/in/mueen-ahmed90" target="_blank" rel="noopener">Founder — LinkedIn</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="checker-strip"></div>
+  <div class="foot-bottom">
+    <span>© <span class="js-year"></span> Grub Monkeys — A Streetcibo Hospitality Pvt Ltd brand. All rights reserved.</span>
+    <div class="foot-social">
+      <a href="https://www.swiggy.com/city/bangalore/grub-monkeys" target="_blank" rel="noopener">Swiggy</a>
+      <a href="https://www.zomato.com/bangalore/restaurants/grub-monkeys" target="_blank" rel="noopener">Zomato</a>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js" defer></script>
+</body>
+</html>
