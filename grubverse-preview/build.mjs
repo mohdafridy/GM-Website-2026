@@ -1,8 +1,10 @@
 import {mkdir,readFile,writeFile,rm} from 'node:fs/promises';
 import {dirname,join} from 'node:path';
+import {existsSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 const origin='https://www.grubmonkeys.in/';
-const archive=process.env.GM_ASSET_ARCHIVE || '';
+const archive=process.env.GM_ASSET_ARCHIVE || (existsSync('assets-original') ? 'assets-original' : '');
+const archiveWrite=process.env.GM_ASSET_ARCHIVE_WRITE || '';
 const manifest=[
   [
     "images/food/01-korean-kong-hero-new.webp",
@@ -84,6 +86,7 @@ async function acquire([path,size,digest]){
 let bytes=0;
 for(const entry of manifest){
  const [path]=entry;const b=await acquire(entry);bytes+=b.length;
+ if(archiveWrite){const dest=join(archiveWrite,path);await mkdir(dirname(dest),{recursive:true});await writeFile(dest,b);}
  if(path==='privacy'){
   const main=b.toString('utf8').match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
   if(!main)throw new Error('Original privacy policy content missing');
