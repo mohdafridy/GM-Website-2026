@@ -94,4 +94,5 @@ for(const entry of manifest){
 }
 const html=await readFile('index.html','utf8');
 await writeFile(join(output,'index.html'),html);
+await writeFile(join(output,'brand-artwork.svg'),await readFile('brand-artwork.svg'));
 console.log('Packaged '+manifest.length+' verified original resources; '+bytes+' bytes.');
