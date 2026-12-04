@@ -2,6 +2,7 @@ import {mkdir,readFile,writeFile,rm} from 'node:fs/promises';
 import {dirname,join} from 'node:path';
 import {createHash} from 'node:crypto';
 const origin='https://www.grubmonkeys.in/';
+const archive=process.env.GM_ASSET_ARCHIVE || '';
 const manifest=[
   [
     "images/food/01-korean-kong-hero-new.webp",
@@ -63,6 +64,11 @@ const output='dist';
 await rm(output,{recursive:true,force:true});await mkdir(output,{recursive:true});
 const sha=b=>createHash('sha1').update(b).digest('hex');
 async function acquire([path,size,digest]){
+ if(archive){
+  const b=await readFile(join(archive,path));
+  if((size!==null&&b.length!==size)||sha(b)!==digest)throw new Error('Archive integrity mismatch: '+path);
+  return b;
+ }
  let error;
  for(let attempt=0;attempt<3;attempt++){
   try{
